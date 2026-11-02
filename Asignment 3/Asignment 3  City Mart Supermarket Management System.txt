@@ -1,0 +1,64 @@
+Topic: Interfaces, Abstraction & Static Classes
+
+Scenario
+City Mart wants to enhance its supermarket billing system. Management has decided to introduce multiple payment methods, different discount options, and centralized store configuration.
+You are required to extend your existing City Mart application by completing the following tasks.
+
+Task 1: Implement Payment Interface
+Create an interface named IPayment that contains a method:
+- ProcessPayment(decimal amount)
+Implement this interface in the following classes:
+CashPayment
+CardPayment
+JazzCashPayment
+EasyPaisaPayment
+
+Each class should provide its own implementation of the payment processing method.
+Expected behavior:
+Display the selected payment method.
+Display the amount being paid.
+Display a payment success message.
+Task 2: Implement Discount Abstraction
+Create an abstract class named Discount.
+
+It should contain:
+A property DiscountName.
+An abstract method CalculateDiscount(decimal amount).
+
+Create the following derived classes:
+PercentageDiscountCalculates discount based on a percentage.FixedDiscountDeducts a fixed amount from the total.NoDiscountReturns zero discount.
+
+Each derived class must implement the CalculateDiscount() method according to its discount policy.
+
+Task 3: Implement Static Store Configuration
+
+Create a static class named StoreConfiguration.
+It should maintain common supermarket information:
+Store Name
+Store Address
+Tax Percentage
+Currency
+
+Add a static method CalculateTax(decimal amount) that calculates tax based on the configured tax percentage.
+Use this class throughout your application wherever store information or tax calculations are required.
+Note: You must access the static members directly through the class name without creating an object.
+
+Task 4: Integrate Payment and Discount Functionality
+
+Extend your existing billing functionality to incorporate the newly implemented payment and discount features.
+The application should:
+Display available products.Allow customers to select products and quantities.Calculate the total bill amount.Allow customers to select a discount type.Calculate and apply the discount.Calculate tax on the discounted amount.Display the final payable amount.Allow customers to select a payment method.Process the payment using the selected payment implementation.
+
+Task 5: Generate Final Receipt
+After successful payment, generate a receipt containing:
+
+Store Name and Address.
+Purchased product details.
+Product quantities and prices.
+Subtotal.
+Applied discount and discount amount.
+Tax amount.
+Final payable amount.
+Selected payment method.
+Payment status.
+Display a thank-you message at the end of the transaction.

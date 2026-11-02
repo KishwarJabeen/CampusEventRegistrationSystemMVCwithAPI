@@ -1,0 +1,14 @@
+PASS: Assignment example
+PASS: Below 5000
+PASS: Exactly 5000
+PASS: Below 10000
+PASS: Exactly 10000
+PASS: Above 10000
+PASS: Zero price
+PASS: Negative price
+PASS: Non-numeric price
+PASS: Zero quantity
+PASS: Negative quantity
+PASS: Fractional quantity
+PASS: Non-numeric quantity
+PASS: Amount overflow

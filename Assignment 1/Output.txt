@@ -1,0 +1,23 @@
+SAMPLE INPUT: Customer=Ali; Product=Keyboard; Price=3500; Quantity=2
+
+ACTUAL PROGRAM OUTPUT (input was supplied automatically):
+
+SHOPPING BILL CALCULATOR
+
+Enter customer name: Enter product name: Enter price per unit: Enter quantity: 
+==================================================
+                 ABC RETAIL STORE
+                 SHOPPING RECEIPT
+==================================================
+Customer name       : Ali
+Product name        : Keyboard
+Price per unit      : Rs. 3500.00
+Quantity purchased  : 2
+--------------------------------------------------
+Subtotal            : Rs. 7000.00
+Discount percentage : 10%
+Discount amount     : Rs. 700.00
+--------------------------------------------------
+Final amount payable: Rs. 6300.00
+==================================================
+              Thank you for shopping!
