@@ -1,0 +1,42 @@
+﻿@model CampusEventRegistrationSystem.Models.Registration
+
+@{
+    ViewData["Title"] = "Registration Details";
+}
+
+<h1>Registration Details</h1>
+
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-3">Student Name</dt>
+        <dd class="col-sm-9">@Model.StudentName</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Contact Number</dt>
+        <dd class="col-sm-9">@Model.ContactNumber</dd>
+
+        <dt class="col-sm-3">Number of Participants</dt>
+        <dd class="col-sm-9">@Model.NumberOfParticipants</dd>
+
+        <dt class="col-sm-3">Participation Type</dt>
+        <dd class="col-sm-9">@Model.ParticipationType</dd>
+
+        <dt class="col-sm-3">Comments</dt>
+        <dd class="col-sm-9">@Model.Comments</dd>
+
+        <dt class="col-sm-3">Event Name</dt>
+        <dd class="col-sm-9">@Model.Event?.EventName</dd>
+
+        <dt class="col-sm-3">Event Date</dt>
+        <dd class="col-sm-9">
+            @(Model.Event == null ? "" : Model.Event.EventDate.ToShortDateString())
+        </dd>
+
+        <dt class="col-sm-3">Venue</dt>
+        <dd class="col-sm-9">@Model.Event?.Venue</dd>
+    </dl>
+
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

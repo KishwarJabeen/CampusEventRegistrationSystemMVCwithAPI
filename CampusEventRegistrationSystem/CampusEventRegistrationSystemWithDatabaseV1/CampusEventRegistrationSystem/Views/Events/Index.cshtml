@@ -1,0 +1,48 @@
+﻿@model IEnumerable<CampusEventRegistrationSystem.Models.Event>
+
+@{ ViewData["Title"] = "Events";}
+
+
+<h1>Events List</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add New Event</a>
+</p>
+
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Description</th>
+            <th>Event Date</th>
+            <th>Venue</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.EventName</td>
+                <td>@item.Description</td>
+                <td>@item.EventDate.ToShortDateString()</td>
+                <td>@item.Venue</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.EventId" class="btn btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.EventId" class="btn btn-danger">Delete</a>
+                    <a asp-action="Details" asp-route-id="@item.EventId" class="btn btn-info">Details</a>
+                </td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>

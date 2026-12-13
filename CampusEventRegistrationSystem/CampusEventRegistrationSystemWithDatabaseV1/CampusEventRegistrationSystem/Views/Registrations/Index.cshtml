@@ -1,0 +1,40 @@
+﻿@model IEnumerable<CampusEventRegistrationSystem.Models.Registration>
+
+@{
+    ViewData["Title"] = "Registrations";
+}
+
+<h1>Registration List</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Contact Number</th>
+            <th>Participants</th>
+            <th>Participation Type</th>
+            <th>Event Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.StudentName</td>
+                <td>@item.Email</td>
+                <td>@item.ContactNumber</td>
+                <td>@item.NumberOfParticipants</td>
+                <td>@item.ParticipationType</td>
+                <td>@item.Event?.EventName</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.RegistrationId" class="btn btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.RegistrationId" class="btn btn-warning">Edit</a>
+                    <a asp-action="Cancel" asp-route-id="@item.RegistrationId"  class="btn btn-danger">Cancel</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

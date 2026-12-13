@@ -1,0 +1,64 @@
+﻿@model CampusEventRegistrationSystem.Models.Registration
+
+@{
+    ViewData["Title"] = "Edit Registration";
+}
+
+<h1>Edit Registration</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.RegistrationId" method="post">
+
+    <input type="hidden" asp-for="RegistrationId" />
+
+    <div class="form-group mb-3">
+        <label asp-for="StudentName"></label>
+        <input asp-for="StudentName" class="form-control" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ContactNumber"></label>
+        <input asp-for="ContactNumber" class="form-control" />
+        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="NumberOfParticipants"></label>
+        <input asp-for="NumberOfParticipants" type="number" min="1" step="1" class="form-control" />
+        <span asp-validation-for="NumberOfParticipants" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="ParticipationType"></label>
+        <select asp-for="ParticipationType" class="form-control">
+            <option value="">Select Participation Type</option>
+            <option value="Individual">Individual</option>
+            <option value="Group">Group</option>
+        </select>
+        <span asp-validation-for="ParticipationType" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Comments"></label>
+        <textarea asp-for="Comments" class="form-control"></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="EventId">Select Event</label>
+        <select asp-for="EventId" asp-items="ViewBag.Events" class="form-control">
+            <option value="">Select Event</option>
+        </select>
+        <span asp-validation-for="EventId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update Registration</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+
+</form>

@@ -1,0 +1,36 @@
+﻿@model CampusEventRegistrationSystem.Models.Registration
+
+@{
+    ViewData["Title"] = "Cancel Registration";
+}
+
+<h1>Cancel Registration</h1>
+
+<div class="card p-3">
+    <h4>Are you sure you want to cancel this registration?</h4>
+
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-3">Student Name</dt>
+        <dd class="col-sm-9">@Model.StudentName</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Model.Email</dd>
+
+        <dt class="col-sm-3">Event Name</dt>
+        <dd class="col-sm-9">@Model.Event?.EventName</dd>
+    </dl>
+
+    <form asp-action="Cancel" asp-route-id="@Model.RegistrationId" method="post">
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Cancel Registration
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            No, Go Back
+        </a>
+
+    </form>
+</div>
