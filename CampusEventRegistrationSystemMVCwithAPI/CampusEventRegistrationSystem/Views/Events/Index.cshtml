@@ -1,50 +1,111 @@
-﻿@model IEnumerable<CampusEventRegistrationSystem.Models.Event>
+﻿
+@model IEnumerable<CampusEventRegistrationSystem.Models.Event>
 
-@{ ViewData["Title"] = "Events";}
-
-
-<h1>Events List</h1>
-
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ErrorMessage"]
-    </div>
+@{
+    ViewData["Title"] = "Events";
 }
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">Add New Event</a>
-</p>
+<div class="container mt-4">
 
+    <h2 class="mb-4">Events List</h2>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Event Name</th>
-            <th>Description</th>
-            <th>Event Date</th>
-            <th>Venue</th>
-            <th>Available Seats</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.EventName</td>
-                <td>@item.Description</td>
-                <td>@item.EventDate.ToShortDateString()</td>
-                <td>@item.Venue</td>
-                <td>@item.AvailableSeats</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.EventId" class="btn btn-warning">Edit</a>
-                <a asp-action="Delete" asp-route-id="@item.EventId" class="btn btn-danger">Delete</a>
-                    <a asp-action="Details" asp-route-id="@item.EventId" class="btn btn-info">Details</a>
-                </td>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
 
+    <p>
+        <a asp-action="Create" class="btn btn-primary mb-3">
+            Add New Event
+        </a>
+    </p>
 
-            </tr>
-        }
-    </tbody>
-</table>
+    <div class="table-responsive">
+
+        <table id="eventsTable" class="table table-bordered table-striped table-hover">
+
+            <thead class="table-primary">
+                <tr>
+                    <th>Event Name</th>
+                    <th>Description</th>
+                    <th>Event Date</th>
+                    <th>Venue</th>
+                    <th>Available Seats</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.EventName</td>
+
+                        <td>@item.Description</td>
+
+                        <td data-order="@item.EventDate.ToString("yyyy-MM-dd")">
+                            @item.EventDate.ToString("dd-MMM-yyyy")
+                        </td>
+
+                        <td>@item.Venue</td>
+
+                        <td>@item.AvailableSeats</td>
+
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@item.EventId"
+                               class="btn btn-info btn-sm">
+                                View
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@item.EventId"
+                               class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@item.EventId"
+                               class="btn btn-danger btn-sm">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+        $(document).ready(function () {
+
+            $('#eventsTable').DataTable({
+
+                paging: true,
+
+                searching: true,
+
+                ordering: true,
+
+                pageLength: 10,
+
+                lengthMenu: [5, 10, 25, 50, 100],
+
+                info: true,
+
+                order: [[0, 'asc']]
+
+            });
+
+        });
+    </script>
+
+}
